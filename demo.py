@@ -9,7 +9,8 @@ import webbrowser
 
 ROOT_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT_DIR / "output"
-HTML_PATH = ROOT_DIR / "demo_interactiva.html"
+ASSETS_CHARTS_DIR = ROOT_DIR / "assets" / "charts"
+HTML_PATH = ROOT_DIR / "index.html"
 
 REQUIRED_ASSETS = [
     OUTPUT_DIR / "etapa1_comparacion_columnas.png",
@@ -19,6 +20,11 @@ REQUIRED_ASSETS = [
     OUTPUT_DIR / "etapa2_analisis_trafico_e_impacto.png",
     OUTPUT_DIR / "resumen_etapa1.csv",
     OUTPUT_DIR / "resumen_etapa2.csv",
+    ASSETS_CHARTS_DIR / "etapa1_comparacion_columnas.webp",
+    ASSETS_CHARTS_DIR / "etapa1_evolucion_normalidad.webp",
+    ASSETS_CHARTS_DIR / "etapa1_detalle_x_min.webp",
+    ASSETS_CHARTS_DIR / "etapa2_comparacion_columnas_defecto.webp",
+    ASSETS_CHARTS_DIR / "etapa2_analisis_trafico_e_impacto.webp",
 ]
 
 
