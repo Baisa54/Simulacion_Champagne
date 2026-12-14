@@ -1,55 +1,91 @@
-# TP: Las Copas de Champagne (Tablero de Galton) - MSTD
+# Las Copas de Champagne · Simulador del Tablero de Galton
 
-Trabajo práctico para la materia **Modelado, Simulación y Teoría de la Decisión (UNLu)** sobre la simulación del Tablero de Galton con $N = 100$ bolas por tirada y $1.000$ corridas de Monte Carlo por escenario.
+Simulación Monte Carlo, análisis estadístico de normalidad y simulador físico interactivo en navegador para el modelo del **Tablero de Galton** (*"Las copas de champagne"*), desarrollado originalmente para **Modelado, Simulación y Teoría de la Decisión (MSTD · UNLu)**.
 
-## Qué se hizo
+[![Demo en Vivo](https://img.shields.io/badge/Demo%20en%20Vivo-GitHub%20Pages-e5c158?style=for-the-badge&logo=githubpages&logoColor=14161d)](https://baisa54.github.io/Simulacion_Champagne/)
+[![CI Tests](https://github.com/Baisa54/Simulacion_Champagne/actions/workflows/ci.yml/badge.svg)](https://github.com/Baisa54/Simulacion_Champagne/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/Baisa54/Simulacion_Champagne/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Baisa54/Simulacion_Champagne/actions/workflows/deploy-pages.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green.svg)](LICENSE)
 
-1. **Etapa 1 (Cantidad mínima de renglones):**  
-   Se simularon tableros de 3 a 15 renglones tirando 100 bolas por corrida (1.000 corridas de Monte Carlo por cada tamaño) para ver a partir de cuántos renglones la distribución en las copas se puede considerar Normal. Usando el test Chi-cuadrado con agrupamiento de extremos (regla de Cochran, mínimo 5 bolas esperadas), la condición `X * p >= 5` y el test de D'Agostino-Pearson, llegamos a que el mínimo es **`X = 10` renglones (11 copas)**. También se dejó registrado por qué Shapiro-Wilk no sirve acá (al caer las 100 bolas en pocas copas enteras hay demasiados valores repetidos y rechaza siempre).
+---
 
-2. **Etapa 2 (Triángulo defectuoso en el 4.º renglón):**  
-   Sobre el tablero de 10 renglones se puso un triángulo fallado en el 4.º renglón que desvía 70% a la izquierda y 30% a la derecha. Se comparó qué pasa en las 4 posiciones posibles y al azar: por los triángulos del centro pasa el triple de bolas (37,5%) que por los de las puntas (12,5%), corriendo el triple la media (`-0,075` vs `-0,025`), aunque en una sola tirada de 100 bolas el desvío es tan chico que casi no se detecta.
+## Demo interactiva en vivo
 
-## Cómo probar la simulación (paso a paso)
+Probá el simulador directamente en el navegador, sin instalar nada y con animación en tiempo real:
 
-Podés probar el simulador de dos formas. Si solo querés verlo funcionando en la pantalla sin instalar nada, usá la **Opción 1**.
+**[https://baisa54.github.io/Simulacion_Champagne/](https://baisa54.github.io/Simulacion_Champagne/)**
 
-### Opción 1: La forma más fácil (sin instalar nada, solo el simulador visual)
+Adentro podés lanzar bolas en vivo (de a 1 en cámara lenta o hasta 5.000), cambiar la cantidad de renglones (`X = 3..15`), hacer clic sobre los triángulos del 4.º renglón para simular un desvío `70/30` o correr 1.000 réplicas Monte Carlo al instante.
 
-1. En esta misma página de GitHub, buscá el botón verde que dice **`<> Code`** (está arriba a la derecha de la lista de archivos), hacé clic ahí y elegí **`Download ZIP`**.
-2. Andá a la carpeta **Descargas** de tu computadora. Vas a ver un archivo comprimido (con ícono de cierre). Hacé **clic derecho** sobre ese archivo y tocá **"Extraer todo..."** (o "Descomprimir aquí") para pasarlo a una carpeta normal.
-3. Entrá a la carpeta que se acaba de crear, buscá el archivo **`demo_interactiva.html`** y hacele **doble clic**.
-4. Se va a abrir solo en tu navegador (Chrome, Edge, Firefox o el que uses). Adentro ya podés tirar bolas, cambiar la cantidad de renglones, activar el triángulo defectuoso en el 4.º renglón y mirar los gráficos y tablas de las dos etapas, sin tocar ninguna consola ni instalar ningún programa.
+---
 
-### Opción 2: Si querés correr el código en Python (para volver a generar los gráficos y tablas)
+## Resultados principales
 
-1. **Instalar Python:** si no lo tenés en tu computadora, descargalo desde https://www.python.org/downloads/ y abrilo para instalarlo. Muy importante: en la primera pantalla del instalador, tildá la casilla que dice **"Add Python to PATH"** antes de tocar *Install Now*.
-2. **Bajar el proyecto:** descargá y descomprimí la carpeta siguiendo los pasos 1 y 2 de la Opción 1 (o usá `git clone` si ya sabés usar Git).
-3. **Abrir la ventana de comandos en la carpeta:** abrí la carpeta del proyecto en el Explorador de Windows, hacé clic arriba de todo en la barra donde figura la dirección de la carpeta, escribí **`cmd`** y apretá **Enter**. Se va a abrir una ventana negra ya parada dentro del proyecto.
-4. **Instalar las librerías (se hace una sola vez):** en esa ventana negra escribí el siguiente comando y apretá **Enter** (esperá a que termine de descargar):
-   ```powershell
-   pip install -r requirements.txt
-   ```
-5. **Ejecutar lo que quieras probar:**
-   - Para correr todas las simulaciones, ver las tablas en consola y volver a generar los gráficos y CSV dentro de `output/`:
-     ```powershell
-     python main.py
-     ```
-   - Para abrir el simulador visual en el navegador desde Python:
-     ```powershell
-     python demo.py
-     ```
-   - Para correr las pruebas automáticas y verificar que todo el código funciona bien:
-     ```powershell
-     python -m pytest -v
-     ```
+Cada experimento lanza **N = 100 bolas** y se repite **R = 1.000 veces** mediante simulación Monte Carlo ($\alpha = 0,05$), contrastado contra las probabilidades exactas por programación dinámica.
 
-## Archivos del proyecto
+### Etapa 1 · Mínimo de renglones para normalidad (`X_mín = 10`)
 
-- `demo_interactiva.html` y `demo.py`: simulador visual interactivo en el navegador.
-- `main.py`: ejecuta las Etapas 1 y 2, muestra las tablas en consola y guarda gráficos y CSV en `output/`.
-- `src/simulator.py`: simulación de las corridas Monte Carlo y cálculo exacto de probabilidades.
-- `src/statistics.py`: test Chi-cuadrado con regla de Cochran, D'Agostino-Pearson y Shapiro-Wilk.
-- `src/visualization.py`: generación de los gráficos de ambas etapas.
-- `tests/test_galton.py`: pruebas unitarias con `pytest`.
-- `INFORME_TECNICO.md` y `Informe_TP_Copas_de_Champagne.docx`: informe completo del TP con tablas, gráficos y conclusiones.
+- **Resultado:** con **10 renglones (11 copas)** la distribución binomial $\text{Bin}(X, 0.5)$ alcanza una Normal $\mathcal{N}(5.0, 2.50)$ aceptable bajo los cuatro criterios juntos:
+  - Regla de De Moivre-Laplace ($X \cdot p = 5.0 \ge 5$) y curtosis acotada ($|\gamma_2| \le 0.20$).
+  - Al menos 6 clases válidas tras agrupar colas con la **regla de Cochran** ($E_i \ge 5$).
+  - Aceptación $\ge 90\%$ en el test **$\chi^2$ contra Normal discretizada** (**95,0%**, $p_{\text{med}} = 0.515$) y en **D'Agostino-Pearson $K^2$** (**96,4%**).
+- **Por qué falla Shapiro-Wilk crudo:** al caer 100 bolas en pocos valores enteros (`0..X`), más del 85% son empates exactos y el test rechaza casi el 100% de las muestras (`0,0%` hasta `X = 11`).
+
+![Comparación de columnas Etapa 1](assets/charts/etapa1_comparacion_columnas.webp)
+
+### Etapa 2 · Triángulo defectuoso (`70%` izq. / `30%` der.) en el 4.º renglón
+
+- **Peso del tráfico nodal:** tras 3 renglones sanos, los dos triángulos centrales reciben el **37,5%** de las bolas cada uno, el **triple** que los extremos (**12,5%**), por lo que triplican el corrimiento de la media ($\Delta\mu = -0.075$ vs. $-0.025$).
+- **Efecto sobre la dispersión:** una falla en la mitad izquierda (`Pos 0`, `Pos 1`) empuja bolas hacia la cola izquierda y **aumenta** el desvío estándar ($s \approx 1.600$); una falla en la mitad derecha (`Pos 2`, `Pos 3`) las devuelve al centro y **reduce** la dispersión ($s \approx 1.554$).
+- **Detectabilidad:** con una sola tirada de 100 bolas, el sesgo máximo representa apenas el 4,7% de $\sigma$, por lo que queda tapado por el ruido muestral (rechazo $\chi^2$ entre `4,1%` y `6,6%`).
+
+![Análisis de tráfico e impacto Etapa 2](assets/charts/etapa2_analisis_trafico_e_impacto.webp)
+
+---
+
+## Stack técnico y estructura del proyecto
+
+| Componente | Tecnología | Descripción |
+|---|---|---|
+| Simulador web | HTML5 Canvas, CSS3, JavaScript | Motor físico en vivo, cálculos estadísticos y gráficos interactivos |
+| Motor numérico | Python, NumPy, SciPy, Pandas | Simulación Monte Carlo vectorizada, programación dinámica y tests |
+| Visualización | Matplotlib, Seaborn, Pillow | Gráficos de alta resolución (`output/*.png`) y optimización WebP (`assets/charts/`) |
+| Testing & CI/CD | Pytest, GitHub Actions, GitHub Pages | Tests automáticos y despliegue estático gratuito |
+
+```text
+Simulacion_Champagne/
+├── index.html                        # Simulador interactivo principal (GitHub Pages)
+├── demo.py                           # Lanzador local del simulador en el navegador
+├── main.py                           # Simulación completa (Etapas 1 y 2) + exportación CSV/PNG
+├── assets/charts/                    # Gráficos optimizados en WebP para la web
+├── output/                           # Gráficos PNG (300 DPI) y tablas CSV originales
+├── src/
+│   ├── simulator.py                  # Motor Monte Carlo y distribución exacta
+│   ├── statistics.py                 # Normal discretizada, Chi² (Cochran), K² y Shapiro-Wilk
+│   └── visualization.py              # Generación de figuras comparativas
+├── tests/test_galton.py              # Suite de 7 pruebas unitarias
+├── INFORME_TECNICO.md                # Informe completo en Markdown
+└── Informe_TP_Copas_de_Champagne.docx # Informe académico en Word
+```
+
+---
+
+## Ejecución local
+
+- **Solo simulador visual (sin instalar nada):** abrí [index.html](index.html) en cualquier navegador o visitá la [demo en vivo](https://baisa54.github.io/Simulacion_Champagne/).
+- **Simulación completa y pruebas en Python:**
+  ```powershell
+  pip install -r requirements.txt
+  py main.py          # Ejecuta Etapas 1 y 2, imprime tablas y regenera output/
+  py demo.py          # Abre el simulador web local
+  py -m pytest -v     # Corre las pruebas unitarias
+  ```
+
+---
+
+## Documentación académica
+
+- Informe completo en Markdown: [INFORME_TECNICO.md](INFORME_TECNICO.md)
+- Documento formateado en Word: [Informe_TP_Copas_de_Champagne.docx](Informe_TP_Copas_de_Champagne.docx)
+- Versión académica original preservada: release [`v1.0.0-mstd`](https://github.com/Baisa54/Simulacion_Champagne/releases/tag/v1.0.0-mstd)
