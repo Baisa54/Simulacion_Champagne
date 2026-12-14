@@ -30,7 +30,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Verify demo assets
         run: python demo.py --check
